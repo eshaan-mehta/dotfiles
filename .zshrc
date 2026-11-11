@@ -185,3 +185,5 @@ source "/Users/eshaan/claude-remote/shell/reattach.sh"  # claude-remote: reattac
 
 # opencode
 export PATH=/Users/eshaan/.opencode/bin:$PATH
+
+source "/Users/eshaan/claude-remote/shell/claude-in-tmux.zsh"  # claude-remote: claude runs in tmux
