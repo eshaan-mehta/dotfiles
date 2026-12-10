@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>accentColorMode</key>
+	<string>2</string>
+	<key>currentIcon</key>
+	<string>AppIcon-Rose Pine</string>
+	<key>customAccentColor</key>
+	<array>
+		<string>kCGColorSpaceExtendedSRGB</string>
+		<array>
+			<real>0.17162549495697021</real>
+			<real>0.0</real>
+			<real>0.8156862854957581</real>
+			<real>1.0</real>
+		</array>
+	</array>
+	<key>keybinds</key>
+	<array>
+		<string>{"bypassTriggerKey":true,"direction":"NoAction","id":"93B099C4-F5DC-4AA2-AEFF-58D3F1B4ABAE","keybind":[58]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"NoAction","id":"691C22E6-D2ED-4575-A12E-F637FAB1E3B8","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"Maximize","id":"06742C65-DFF8-4A62-B104-37AACEF2E432","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"Center","id":"1754A46D-7CF0-4621-8F29-C735DB9038E4","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"cycle":[{"direction":"TopHalf","id":"568D9258-4760-4DB9-87B6-17754DFDD1C3","keybind":[]},{"direction":"TopThird","id":"4990905A-9418-41E2-B794-4B7032F02F12","keybind":[]},{"direction":"TopTwoThirds","id":"5D403324-C785-4AB5-A2E0-66DD352FF350","keybind":[]}],"direction":"Cycle","id":"BBEBE84E-F26A-4C76-A7D1-9E3D96E10AB8","keybind":[],"name":"Top Cycle"}</string>
+		<string>{"bypassTriggerKey":false,"cycle":[{"direction":"BottomHalf","id":"31B34339-0FC2-4E9A-9E28-088050AAFD26","keybind":[]},{"direction":"BottomThird","id":"95B08D35-40FF-49A2-8676-6752CE857748","keybind":[]},{"direction":"BottomTwoThirds","id":"804658BB-F4C3-4539-9277-26BACA50735E","keybind":[]}],"direction":"Cycle","id":"DFACDA2B-81B3-49AF-A539-A972C0A220D1","keybind":[],"name":"Bottom Cycle"}</string>
+		<string>{"bypassTriggerKey":false,"cycle":[{"direction":"RightHalf","id":"3E9E6015-D9C9-4A42-87AF-CB00C9B3FF11","keybind":[]},{"direction":"RightThird","id":"68C7854B-E3A5-405F-A602-5C677C7BD602","keybind":[]},{"direction":"RightTwoThirds","id":"509F17D4-3710-4125-AF4A-3CF0F276FAC0","keybind":[]}],"direction":"Cycle","id":"71208B29-2C81-4B0F-99DD-8C08E2AB1F92","keybind":[],"name":"Right Cycle"}</string>
+		<string>{"bypassTriggerKey":false,"cycle":[{"direction":"LeftHalf","id":"F57338AF-30A3-4B8D-8F79-5036A2A4378E","keybind":[]},{"direction":"LeftThird","id":"15895F5B-BF53-4621-BDE6-D2F3907828AF","keybind":[]},{"direction":"LeftTwoThirds","id":"044E64C0-0880-4B29-A1D3-2BEAB5AC4347","keybind":[]}],"direction":"Cycle","id":"A4042B46-AC14-4109-A033-67BA6F2AC370","keybind":[],"name":"Left Cycle"}</string>
+		<string>{"bypassTriggerKey":false,"direction":"TopLeftQuarter","id":"C4B7444A-35C6-4EBE-9476-0CBB41721381","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"TopRightQuarter","id":"C0AC1F03-A731-4356-8DA7-719564399494","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"BottomRightQuarter","id":"7093FA8A-78DF-4973-B623-BBB22BBCC867","keybind":[]}</string>
+		<string>{"bypassTriggerKey":false,"direction":"BottomLeftQuarter","id":"3117AE58-4AAB-400E-BAC0-6EEC8907BAD5","keybind":[]}</string>
+	</array>
+	<key>patchesApplied</key>
+	<integer>3</integer>
+	<key>radialMenuCornerRadius</key>
+	<real>36.0</real>
+	<key>radialMenuThickness</key>
+	<real>18.6627197265625</real>
+	<key>sideDependentTriggerKey</key>
+	<true/>
+	<key>timesLooped</key>
+	<integer>94</integer>
+	<key>trigger</key>
+	<array>
+		<integer>63</integer>
+	</array>
+	<key>useGradient</key>
+	<false/>
+	<key>useSystemWindowManagerWhenAvailable</key>
+	<true/>
+</dict>
+</plist>

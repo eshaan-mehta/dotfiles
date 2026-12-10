@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>KeyboardShortcuts_clickMode</key>
+	<string>{"carbonKeyCode":4,"carbonModifiers":768,"mouseButtonNumbers":[],"modifierKeyCodes":[]}</string>
+	<key>auto-switch-input-source-id</key>
+	<string>com.apple.keylayout.US</string>
+	<key>chain-clicks</key>
+	<true/>
+	<key>dash-speed-multiplier</key>
+	<real>5.5</real>
+	<key>enable-hyper-key</key>
+	<true/>
+	<key>label-characters</key>
+	<string></string>
+	<key>map-arrow-keys-to-scroll</key>
+	<false/>
+	<key>non-search-shortcut</key>
+	<string>⇧⌘H</string>
+	<key>scroll-keys</key>
+	<string>HKJL</string>
+	<key>scroll-px-per-ms</key>
+	<real>1.5</real>
+	<key>shortcuts-migrated-v1</key>
+	<true/>
+	<key>theme-id</key>
+	<string>original</string>
+	<key>use-search-predicate</key>
+	<false/>
+</dict>
+</plist>

@@ -1,0 +1,47 @@
+# macOS settings that bin/macos.sh applies.
+#
+# One setting per line: scope, domain, key, type, value.
+#   scope   user = normal preferences, host = `defaults -currentHost`
+#   type    bool, int, float or string
+#
+# This list has the settings that were changed from the macOS defaults on the
+# machine it was copied from. Find a key with `defaults read <domain>`, and its
+# type with `defaults read-type <domain> <key>`.
+
+# Dock: hide automatically.
+user com.apple.dock autohide bool true
+
+# Hot corners. 1 = no action, 12 = Notification Center, 13 = Lock Screen.
+# The modifier is the key that must be held; 0 = none.
+user com.apple.dock wvous-tl-corner int 13
+user com.apple.dock wvous-tl-modifier int 0
+user com.apple.dock wvous-tr-corner int 12
+user com.apple.dock wvous-tr-modifier int 0
+user com.apple.dock wvous-br-corner int 1
+user com.apple.dock wvous-br-modifier int 0
+
+# Finder: list view, status bar, and empty the Trash after 30 days.
+user com.apple.finder FXPreferredViewStyle string Nlsv
+user com.apple.finder ShowStatusBar bool true
+user com.apple.finder FXRemoveOldTrashItems bool true
+
+# Pointer: fastest tracking speed, slow scroll wheel. Applied at the next login.
+user NSGlobalDomain com.apple.mouse.scaling float 3
+user NSGlobalDomain com.apple.scrollwheel.scaling float 0.215
+
+# No two-finger swipe between pages.
+user NSGlobalDomain AppleEnableSwipeNavigateWithScrolls bool false
+
+# Alert sound volume at zero.
+user NSGlobalDomain com.apple.sound.beep.volume float 0
+
+# Tiled windows have no margins.
+user com.apple.WindowManager EnableTiledWindowMargins bool false
+
+# Screenshots go to the clipboard.
+user com.apple.screencapture target string clipboard
+user com.apple.screencapture target-screenshot string clipboard
+
+# Menu bar: analog clock, battery percentage.
+user com.apple.menuextra.clock IsAnalog bool true
+host com.apple.controlcenter BatteryShowPercentage bool true

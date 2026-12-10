@@ -32,4 +32,4 @@ fi
 
 # Local-only machine secrets/overrides (NOT tracked)
 [ -f "$HOME/.zshenv.local" ] && source "$HOME/.zshenv.local"
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"

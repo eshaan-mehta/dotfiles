@@ -6,8 +6,10 @@ set -euo pipefail
 # - Links LazyVim: ~/.config/nvim -> ~/dotfiles/config/nvim
 # - Sets up a repo-scoped SSH deploy key so auto-sync can push unattended
 # - Installs oh-my-zsh unprompted (.zshrc needs it, and it isn't a brew formula)
-# - Optionally installs Ghostty, cmux, VS Code, Scroll Reverser, Claude Code,
-#   the auto-sync agent, and its Ollama model
+# - Optionally installs the apps offered below, Claude Code, the auto-sync
+#   agent, and its Ollama model
+# - Links Rex's config, and offers the saved settings for Loop, Homerow, Scroll
+#   Reverser and Rex (bin/app-prefs.py) and the macOS settings (bin/macos.sh)
 #
 # Safe to rerun — symlinks are idempotent, optional installs only prompt when not yet installed.
 #
@@ -116,6 +118,13 @@ optional_cask Ghostty.app ghostty "Ghostty (terminal emulator; this repo tracks 
 optional_cask cmux.app    cmux    "cmux (Ghostty-based terminal with vertical tabs and agent notifications)"
 optional_cask "Visual Studio Code.app" visual-studio-code "Visual Studio Code"
 optional_cask "Scroll Reverser.app"    scroll-reverser    "Scroll Reverser (separate scroll directions for mouse and trackpad)"
+optional_cask Rex.app          rex-app       "Rex (terminal multiplexer with persistent sessions; this repo tracks its config)"
+optional_cask Tailscale.app    tailscale-app "Tailscale (mesh VPN)"
+optional_cask Loop.app         loop          "Loop (window manager; this repo tracks its settings)"
+optional_cask Homerow.app      homerow       "Homerow (keyboard shortcuts for every button on screen; this repo tracks its settings)"
+optional_cask superwhisper.app superwhisper  "superwhisper (dictation)"
+optional_cask Obsidian.app     obsidian      "Obsidian (Markdown notes)"
+optional_cask Vorssaint.app    vorssaint     "Vorssaint (menu bar keep-awake, system monitor and volume mixer)"
 
 if command -v claude &>/dev/null; then
     _v=$(claude --version 2>/dev/null | head -1 || true)
@@ -305,6 +314,13 @@ if [ -e "$ghostty_cfg" ]; then
   link_file "$ghostty_cfg" "$HOME/.config/ghostty/config"
 fi
 
+# Rex reads ~/.config/rex/init.lua. Its other settings are in macOS preferences
+# and are handled with the app settings near the end of this script.
+if [ -e "$REPO_DIR/config/rex/init.lua" ]; then
+  mkdir -p "$HOME/.config/rex"
+  link_file "$REPO_DIR/config/rex/init.lua" "$HOME/.config/rex/init.lua"
+fi
+
 # --- SSH deploy key + remote ---
 #
 # The auto-sync agent pushes from launchd with no tty, so it needs a credential
@@ -392,6 +408,51 @@ if [ "$current_remote" = "$desired_remote" ]; then
   echo "origin already points at the scoped alias"
 elif confirm "Change origin from ${current_remote:-unset} to $desired_remote?" y; then
   git remote set-url origin "$desired_remote"
+fi
+
+# --- App settings kept in macOS preferences ---
+#
+# Loop, Homerow, Scroll Reverser and Rex have no config file to symlink, so
+# bin/app-prefs.py keeps a copy of their settings in config/app-prefs/ and
+# writes it back here. Nothing is asked when the settings already match. A
+# machine that has none of them is offered the saved copy by default; a machine
+# whose settings differ is asked before they are overwritten, defaulting to no,
+# because the local ones may be newer than the copy.
+app_prefs="$REPO_DIR/bin/app-prefs.py"
+if [ -e "$app_prefs" ] && command -v python3 &>/dev/null; then
+  for saved in "$REPO_DIR"/config/app-prefs/*.plist; do
+    [ -e "$saved" ] || continue
+    domain=$(basename "$saved" .plist)
+    read -r prefs_state app_name < <(python3 "$app_prefs" state "$domain" || true) || true
+    case "${prefs_state:-}" in
+      same)
+        echo "$app_name settings: already applied" ;;
+      absent)
+        if confirm "Apply the saved $app_name settings?" y; then
+          python3 "$app_prefs" import "$domain"
+        fi ;;
+      differs)
+        if confirm "$app_name settings here differ from the saved copy. Overwrite them with the saved copy?"; then
+          python3 "$app_prefs" import "$domain"
+        fi ;;
+      *)
+        echo "Warning: could not read the saved settings for $domain, skipping" >&2 ;;
+    esac
+  done
+fi
+
+# --- macOS settings ---
+macos_script="$REPO_DIR/bin/macos.sh"
+if [ "$(uname)" = "Darwin" ] && [ -e "$macos_script" ]; then
+  if macos_pending=$(bash "$macos_script" --check); then
+    echo "macOS settings: already applied"
+  else
+    echo "macOS settings that differ from config/macos/defaults.txt:"
+    echo "$macos_pending" | sed 's/^/  /'
+    if confirm "Apply them (the Dock, Finder and menu bar will restart)?" y; then
+      bash "$macos_script"
+    fi
+  fi
 fi
 
 echo "Done."
