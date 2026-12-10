@@ -23,11 +23,6 @@
         <string>__HOME__/dotfiles</string>
     </array>
 
-    <!-- Also run once an hour, to pull changes made on other machines and to
-         retry a push that failed. -->
-    <key>StartInterval</key>
-    <integer>3600</integer>
-
     <!-- Don't fire more than once per minute even if many changes happen. -->
     <key>ThrottleInterval</key>
     <integer>60</integer>

@@ -45,8 +45,11 @@ Put the config for one machine in `~/.zshrc.local`. The repo does not track this
 ## Auto-sync
 
 Auto-sync commits and pushes a change after you save it.
-It also pulls changes from other machines one time each hour.
-The log has one line for each commit, pull, push and failure.
+It does not pull. To get the changes from a different machine, pull them manually:
+
+    git -C ~/dotfiles pull --rebase
+
+The log has one line for each commit, push and failure.
 
 - To verify that the agent is loaded: `launchctl list | grep dotfiles-sync`
 - To read the log: `tail ~/Library/Logs/dotfiles-sync.log`
