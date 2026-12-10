@@ -35,7 +35,7 @@
 #      launchctl list | grep dotfiles-sync
 #
 # 6. Tail the log to confirm it's running cleanly:
-#      tail -f ~/dotfiles/.auto-sync.log
+#      tail -f ~/Library/Logs/dotfiles-sync.log
 #
 # ============================================================================
 # TO UNINSTALL
@@ -58,7 +58,7 @@ if [ ! -f "$PLIST_SRC" ]; then
     exit 1
 fi
 
-mkdir -p "$HOME/Library/LaunchAgents"
+mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
 
 # Render the plist by substituting __HOME__ with the real $HOME.
 sed "s|__HOME__|$HOME|g" "$PLIST_SRC" > "$PLIST_DEST"
@@ -70,5 +70,5 @@ launchctl unload "$PLIST_DEST" 2>/dev/null || true
 launchctl load "$PLIST_DEST"
 
 echo "Installed: $PLIST_DEST"
-echo "Logs:      $REPO_DIR/.auto-sync.log"
+echo "Logs:      $HOME/Library/Logs/dotfiles-sync.log"
 echo "Verify:    launchctl list | grep dotfiles-sync"
