@@ -8,8 +8,9 @@ set -euo pipefail
 # - Installs oh-my-zsh unprompted (.zshrc needs it, and it isn't a brew formula)
 # - Optionally installs the apps offered below, Claude Code, the auto-sync
 #   agent, and its Ollama model
-# - Links Rex's config, and offers the saved settings for Loop, Homerow, Scroll
-#   Reverser and Rex (bin/app-prefs.py) and the macOS settings (bin/macos.sh)
+# - Links the Rex and tmux configs, and offers the saved settings for Loop,
+#   Homerow, Scroll Reverser and Rex (bin/app-prefs.py) and the macOS settings
+#   (bin/macos.sh)
 #
 # Safe to rerun — symlinks are idempotent, optional installs only prompt when not yet installed.
 #
@@ -319,6 +320,10 @@ fi
 if [ -e "$REPO_DIR/config/rex/init.lua" ]; then
   mkdir -p "$HOME/.config/rex"
   link_file "$REPO_DIR/config/rex/init.lua" "$HOME/.config/rex/init.lua"
+fi
+
+if [ -e "$REPO_DIR/config/tmux/tmux.conf" ]; then
+  link_file "$REPO_DIR/config/tmux/tmux.conf" "$HOME/.tmux.conf"
 fi
 
 # --- SSH deploy key + remote ---

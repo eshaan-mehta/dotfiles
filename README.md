@@ -17,7 +17,7 @@ The script does these steps:
 - It offers Claude Code and the Ollama model for commit messages.
 - It installs the auto-sync LaunchAgent (`install.sh`).
 - It links the shell and git dotfiles into `~`.
-- It links the config for Neovim (LazyVim), Ghostty and Rex.
+- It links the config for Neovim (LazyVim), Ghostty, Rex and tmux.
 - It applies the saved settings for Loop, Homerow, Scroll Reverser and Rex.
 - It applies the macOS settings in `config/macos/defaults.txt`.
 
