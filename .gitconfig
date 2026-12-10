@@ -15,11 +15,6 @@
 [fetch]
 	prune = true
 
-[diff]
-    tool = kitty
-[difftool "kitty"]
-    cmd = kitten diff $LOCAL $REMOTE
-
 [alias]
 	a = add .
 	s = status
