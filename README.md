@@ -42,7 +42,11 @@ After you change a setting in one of these apps, save it:
 
 Put the config for one machine in `~/.zshrc.local`. The repo does not track this file.
 
-## Verify auto-sync
+## Auto-sync
 
-- `launchctl list | grep dotfiles-sync`
-- `tail -f ~/dotfiles/.auto-sync.log`
+Auto-sync commits and pushes a change after you save it.
+It also pulls changes from other machines one time each hour.
+The log has one line for each commit, pull, push and failure.
+
+- To verify that the agent is loaded: `launchctl list | grep dotfiles-sync`
+- To read the log: `tail ~/Library/Logs/dotfiles-sync.log`
